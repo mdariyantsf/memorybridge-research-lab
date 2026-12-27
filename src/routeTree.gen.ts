@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CliffRouteImport } from './routes/cliff'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as LabRouteImport } from './routes/lab'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as ReportRouteImport } from './routes/report'
+import { Route as ResultsRouteImport } from './routes/results'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CliffRoute = CliffRouteImport.update({
+  id: '/cliff',
+  path: '/cliff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportRoute = ReportRouteImport.update({
+  id: '/report',
+  path: '/report',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultsRoute = ResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cliff': typeof CliffRoute
+  '/history': typeof HistoryRoute
+  '/lab': typeof LabRoute
+  '/methodology': typeof MethodologyRoute
+  '/report': typeof ReportRoute
+  '/results': typeof ResultsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cliff': typeof CliffRoute
+  '/history': typeof HistoryRoute
+  '/lab': typeof LabRoute
+  '/methodology': typeof MethodologyRoute
+  '/report': typeof ReportRoute
+  '/results': typeof ResultsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cliff': typeof CliffRoute
+  '/history': typeof HistoryRoute
+  '/lab': typeof LabRoute
+  '/methodology': typeof MethodologyRoute
+  '/report': typeof ReportRoute
+  '/results': typeof ResultsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cliff'
+    | '/history'
+    | '/lab'
+    | '/methodology'
+    | '/report'
+    | '/results'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cliff'
+    | '/history'
+    | '/lab'
+    | '/methodology'
+    | '/report'
+    | '/results'
+  id:
+    | '__root__'
+    | '/'
+    | '/cliff'
+    | '/history'
+    | '/lab'
+    | '/methodology'
+    | '/report'
+    | '/results'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CliffRoute: typeof CliffRoute
+  HistoryRoute: typeof HistoryRoute
+  LabRoute: typeof LabRoute
+  MethodologyRoute: typeof MethodologyRoute
+  ReportRoute: typeof ReportRoute
+  ResultsRoute: typeof ResultsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cliff': {
+      id: '/cliff'
+      path: '/cliff'
+      fullPath: '/cliff'
+      preLoaderRoute: typeof CliffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report': {
+      id: '/report'
+      path: '/report'
+      fullPath: '/report'
+      preLoaderRoute: typeof ReportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/results': {
+      id: '/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof ResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CliffRoute: CliffRoute,
+  HistoryRoute: HistoryRoute,
+  LabRoute: LabRoute,
+  MethodologyRoute: MethodologyRoute,
+  ReportRoute: ReportRoute,
+  ResultsRoute: ResultsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
